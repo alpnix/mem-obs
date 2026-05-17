@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.ruff_cache/
+
+# Environment
+.env
+*.env
+
+# Large data files — keep .gitkeep markers
+data/eval_logs/*.eval
+data/replay_logs/*.eval
+data/memory_snapshots/*.jsonl
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
