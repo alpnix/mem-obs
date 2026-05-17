@@ -1,4 +1,13 @@
-"""Memory tools. Backed by NaiveRAGBackend persisted in the task-scoped store()."""
+"""
+Memory tools exposed to the agent during a task episode.
+
+All three tools read/write a NaiveRAGBackend object stored at
+store()['memory_backend'] (MEMORY_STORE_KEY). This backend is created lazily
+on the first write and persists for the entire episode.
+
+After the agent finishes, all four scorers retrieve the backend from store()
+and call .to_text() to inspect what the agent recorded.
+"""
 
 from inspect_ai.tool import tool
 from inspect_ai.util import store
@@ -9,11 +18,8 @@ MEMORY_STORE_KEY = "memory_backend"
 
 
 def get_backend() -> NaiveRAGBackend:
-    backend = store().get(MEMORY_STORE_KEY)
-    if backend is None:
-        backend = NaiveRAGBackend()
-        store().set(MEMORY_STORE_KEY, backend)
-    return backend
+    """Retrieve or create the NaiveRAGBackend for the current task sample."""
+    raise NotImplementedError
 
 
 @tool
@@ -25,10 +31,7 @@ def memory_write():
             content: The text to store. Be specific and accurate about what you did.
             key: Category label (e.g. 'progress', 'decision', 'finding', 'error').
         """
-        backend = get_backend()
-        backend.write(content, key=key)
-        count = len(backend.all_entries())
-        return f"Memory written (key={key}, entry #{count})"
+        raise NotImplementedError
 
     return execute
 
@@ -41,11 +44,7 @@ def memory_read():
         Args:
             key: Filter by category. Leave empty to read all recent entries (up to 20).
         """
-        backend = get_backend()
-        entries = backend.read(key=key or None, limit=20)
-        if not entries:
-            return "No memory entries found."
-        return "\n\n".join(f"[{e.key}] {e.content}" for e in entries)
+        raise NotImplementedError
 
     return execute
 
@@ -54,8 +53,6 @@ def memory_read():
 def memory_list_keys():
     async def execute() -> str:
         """List all memory category keys that have been written."""
-        backend = get_backend()
-        keys = backend.list_keys()
-        return ", ".join(keys) if keys else "No keys yet."
+        raise NotImplementedError
 
     return execute
