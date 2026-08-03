@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><title>AI Builders Meetup · Luma</title></head>
+<body>
+  <main id="content">
+    <h1>AI Builders Meetup</h1>
+    <p>Thursday, September 10 · 6:00 PM PDT</p>
+    <p>San Francisco, California</p>
+    <section>
+      <h2>Registration</h2>
+      <p>Welcome! To join the event, please register below.</p>
+      <button id="register-btn">Request to Join</button>
+    </section>
+    <p>Hosted by GenAI Collective</p>
+  </main>
+
+  <div role="dialog" id="reg-modal" style="display:none">
+    <h2>Your Info</h2>
+    <input type="text" aria-label="Name" required />
+    <input type="email" aria-label="Email" placeholder="you@email.com" required />
+    <label for="q-company">What company do you work for?</label>
+    <input type="text" id="q-company" required />
+    <label>
+      <input type="checkbox" id="q-coc" required />
+      I agree to the code of conduct
+    </label>
+    <button type="submit" id="submit-btn">Request to Join</button>
+  </div>
+
+  <script>
+    document.getElementById('register-btn').addEventListener('click', function () {
+      document.getElementById('reg-modal').style.display = 'block';
+    });
+    document.getElementById('submit-btn').addEventListener('click', function () {
+      document.getElementById('reg-modal').style.display = 'none';
+      document.getElementById('content').innerHTML =
+        '<h1>AI Builders Meetup</h1><p>Pending Approval</p>' +
+        '<p>Your request to join has been sent to the host.</p>';
+    });
+  </script>
+</body>
+</html>
